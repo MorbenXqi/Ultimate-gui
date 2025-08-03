@@ -1,0 +1,186 @@
+-- === Main Launcher GUI ===
+local LauncherGUI = Instance.new("ScreenGui", game.CoreGui)
+LauncherGUI.Name = "MainLauncherGUI"
+
+local MainFrame = Instance.new("Frame", LauncherGUI)
+MainFrame.Size = UDim2.new(0, 260, 0, 160)
+MainFrame.Position = UDim2.new(0.4, 0, 0.3, 0)
+MainFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+MainFrame.Active = true
+MainFrame.Draggable = true
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 12)
+
+-- زر OP GUI - RP
+local BtnOP = Instance.new("TextButton", MainFrame)
+BtnOP.Size = UDim2.new(0, 220, 0, 45)
+BtnOP.Position = UDim2.new(0.5, -110, 0, 20)
+BtnOP.Text = "Open OP GUI - RP"
+BtnOP.BackgroundColor3 = Color3.fromRGB(80, 80, 255)
+BtnOP.TextColor3 = Color3.fromRGB(255, 255, 255)
+BtnOP.Font = Enum.Font.GothamBold
+BtnOP.TextSize = 16
+Instance.new("UICorner", BtnOP).CornerRadius = UDim.new(0, 10)
+
+-- زر Spam Sound
+local BtnSpam = Instance.new("TextButton", MainFrame)
+BtnSpam.Size = UDim2.new(0, 220, 0, 45)
+BtnSpam.Position = UDim2.new(0.5, -110, 0, 85)
+BtnSpam.Text = "Open Spam Sound"
+BtnSpam.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+BtnSpam.TextColor3 = Color3.fromRGB(255, 255, 255)
+BtnSpam.Font = Enum.Font.GothamBold
+BtnSpam.TextSize = 16
+Instance.new("UICorner", BtnSpam).CornerRadius = UDim.new(0, 10)
+
+-- === OP GUI - RP ===
+local function createOPGUI()
+	if game.CoreGui:FindFirstChild("OP_GUI_RP") then return end -- منع فتح أكثر من واجهة
+	local opGui = Instance.new("ScreenGui", game.CoreGui)
+	opGui.Name = "OP_GUI_RP"
+
+	local frame = Instance.new("Frame", opGui)
+	frame.Size = UDim2.new(0, 220, 0, 120)
+	frame.Position = UDim2.new(0.1, 0, 0.1, 0)
+	frame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+	frame.Active = true
+	frame.Draggable = true
+	Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 14)
+
+	local flingBtn = Instance.new("TextButton", frame)
+	flingBtn.Size = UDim2.new(0, 180, 0, 45)
+	flingBtn.Position = UDim2.new(0.5, -90, 0.5, -10)
+	flingBtn.Text = "Fling Script"
+	flingBtn.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+	flingBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	flingBtn.Font = Enum.Font.GothamBold
+	flingBtn.TextSize = 17
+	Instance.new("UICorner", flingBtn).CornerRadius = UDim.new(0, 10)
+
+	local closeBtn = Instance.new("TextButton", frame)
+	closeBtn.Size = UDim2.new(0, 25, 0, 25)
+	closeBtn.Position = UDim2.new(1, -30, 0, 5)
+	closeBtn.Text = "X"
+	closeBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+	closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	closeBtn.Font = Enum.Font.GothamBold
+	closeBtn.TextSize = 14
+	Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0, 6)
+
+	flingBtn.MouseButton1Click:Connect(function()
+		flingBtn.Text = "Running..."
+		flingBtn.Active = false
+
+		pcall(function()
+			local args = {
+				"Tools",
+				"Add",
+				game:GetService("ReplicatedStorage"):WaitForChild("Tools"):WaitForChild("Water_Bottle"),
+				game:GetService("Players").LocalPlayer:WaitForChild("Backpack")
+			}
+			game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("Core_Replication"):FireServer(unpack(args))
+		end)
+
+		pcall(function()
+			loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Ken-Fling-universal-6709"))()
+		end)
+
+		wait(1)
+		flingBtn:Destroy()
+		closeBtn:Destroy()
+	end)
+
+	closeBtn.MouseButton1Click:Connect(function()
+		opGui:Destroy()
+	end)
+end
+
+-- === Spam Sound GUI ===
+local function createSpamSoundGUI()
+	if game.CoreGui:FindFirstChild("SpamSound_GUI") then return end
+	local gui = Instance.new("ScreenGui", game.CoreGui)
+	gui.Name = "SpamSound_GUI"
+
+	local frame = Instance.new("Frame", gui)
+	frame.Size = UDim2.new(0, 220, 0, 140)
+	frame.Position = UDim2.new(0.3, 0, 0.2, 0)
+	frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+	frame.Active = true
+	frame.Draggable = true
+	Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 12)
+
+	local InfoLabel = Instance.new("TextLabel", frame)
+	InfoLabel.Size = UDim2.new(1, -10, 0, 30)
+	InfoLabel.Position = UDim2.new(0, 5, 0, 5)
+	InfoLabel.BackgroundTransparency = 1
+	InfoLabel.Text = "You must be holding a ruler to apply peace."
+	InfoLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+	InfoLabel.Font = Enum.Font.Gotham
+	InfoLabel.TextSize = 14
+	InfoLabel.TextWrapped = true
+	InfoLabel.TextXAlignment = Enum.TextXAlignment.Center
+	InfoLabel.TextYAlignment = Enum.TextYAlignment.Center
+
+	local onBtn = Instance.new("TextButton", frame)
+	onBtn.Size = UDim2.new(0, 90, 0, 40)
+	onBtn.Position = UDim2.new(0, 15, 0.5, 0)
+	onBtn.Text = "ON"
+	onBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+	onBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	onBtn.Font = Enum.Font.GothamBold
+	onBtn.TextSize = 18
+	Instance.new("UICorner", onBtn).CornerRadius = UDim.new(0, 8)
+
+	local offBtn = Instance.new("TextButton", frame)
+	offBtn.Size = UDim2.new(0, 90, 0, 40)
+	offBtn.Position = UDim2.new(1, -105, 0.5, 0)
+	offBtn.Text = "OFF"
+	offBtn.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+	offBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	offBtn.Font = Enum.Font.GothamBold
+	offBtn.TextSize = 18
+	Instance.new("UICorner", offBtn).CornerRadius = UDim.new(0, 8)
+
+	local closeBtn = Instance.new("TextButton", frame)
+	closeBtn.Size = UDim2.new(0, 25, 0, 25)
+	closeBtn.Position = UDim2.new(1, -30, 0, 5)
+	closeBtn.Text = "X"
+	closeBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+	closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	closeBtn.Font = Enum.Font.GothamBold
+	closeBtn.TextSize = 14
+	Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0, 6)
+
+	local running = false
+	local spamLoop
+
+	onBtn.MouseButton1Click:Connect(function()
+		if not running then
+			running = true
+			spamLoop = task.spawn(function()
+				while running do
+					pcall(function()
+						local args = {
+							"Ruler",
+							game:GetService("Players").LocalPlayer.Character:WaitForChild("Ruler"),
+							game:GetService("ReplicatedStorage"):WaitForChild("Sounds"):WaitForChild("Tools"):WaitForChild("Ruler")
+						}
+						game:GetService("ReplicatedStorage"):WaitForChild("Events"):WaitForChild("Tools"):FireServer(unpack(args))
+					end)
+					task.wait(0.05)
+				end
+			end)
+		end
+	end)
+
+	offBtn.MouseButton1Click:Connect(function()
+		running = false
+	end)
+
+	closeBtn.MouseButton1Click:Connect(function()
+		gui:Destroy()
+	end)
+end
+
+-- ربط أزرار الواجهة الرئيسية مع الدوال
+BtnOP.MouseButton1Click:Connect(createOPGUI)
+BtnSpam.MouseButton1Click:Connect(createSpamSoundGUI)
